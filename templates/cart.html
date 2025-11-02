@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON MARKET // Корзина</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b0b12;
+            color: #d0d0ff;
+            font-family: 'Rajdhani', sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 15, 25, 0.2),
+                rgba(0, 15, 25, 0.2) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+        h1 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.4em;
+            margin: 20px 0 30px;
+            color: #ff00e6;
+            text-shadow: 0 0 10px rgba(255, 0, 230, 0.7);
+            letter-spacing: 2px;
+        }
+        .cart-items {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(12, 12, 24, 0.9);
+            padding: 25px;
+            border: 1px solid #00f7ff;
+            border-radius: 8px;
+            box-shadow: 0 0 18px rgba(0, 247, 255, 0.4);
+        }
+        .total {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #00ffaa;
+            text-shadow: 0 0 6px rgba(0, 255, 170, 0.5);
+        }
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: #ff00e6;
+            border: 1px solid #ff00e6;
+            padding: 11px 22px;
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: rgba(255, 0, 230, 0.15);
+            box-shadow: 0 0 12px rgba(255, 0, 230, 0.6);
+        }
+        a.back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #00f7ff;
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            border: 1px solid #00f7ff;
+            padding: 8px 16px;
+            transition: all 0.3s;
+        }
+        a.back:hover {
+            background: rgba(0, 247, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+        }
+        .flash {
+            color: #00ffaa;
+            text-align: center;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', monospace;
+        }
+        p {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <h1>КОРЗИНА</h1>
+    <div class="cart-items">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash">{{ messages[0] }}</div>
+            {% endif %}
+        {% endwith %}
+
+        {% if products %}
+            {% for product in products %}
+                <p>• {{ product.name }} — {{ "%.2f"|format(product.price) }} ₽</p>
+            {% endfor %}
+            <div class="total">ИТОГО: {{ "%.2f"|format(total) }} ₽</div>
+            <a href="/checkout" class="btn">ОФОРМИТЬ ЗАКАЗ</a>
+        {% else %}
+            <p>СИСТЕМА: КОРЗИНА ПУСТА</p>
+        {% endif %}
+
+        <a href="/">← НАЗАД К ТОВАРАМ</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON MARKET // Каталог</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0b0b12;
+            color: #d0d0ff;
+            font-family: 'Rajdhani', sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 15, 25, 0.2),
+                rgba(0, 15, 25, 0.2) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+        h1 {
+            text-align: center;
+            font-family: 'Orbitron', monospace;
+            font-size: 2.4em;
+            margin: 20px 0 35px;
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+            letter-spacing: 2px;
+        }
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        .product-card {
+            background: rgba(12, 12, 24, 0.85);
+            border: 1px solid #6a00ff;
+            border-radius: 8px;
+            padding: 20px;
+            width: 260px;
+            box-shadow: 0 0 12px rgba(106, 0, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 20px rgba(106, 0, 255, 0.7);
+            border-color: #ff00e6;
+        }
+        .product-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #ff00e6;
+            text-shadow: 0 0 6px rgba(255, 0, 230, 0.5);
+        }
+        .product-card p {
+            margin: 6px 0;
+            font-size: 0.95em;
+            color: #a0a0ff;
+            line-height: 1.4;
+        }
+        .price {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #00ffaa;
+            margin: 12px 0;
+            text-shadow: 0 0 6px rgba(0, 255, 170, 0.5);
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            color: #00f7ff;
+            border: 1px solid #00f7ff;
+            padding: 9px;
+            text-align: center;
+            text-decoration: none;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background: rgba(0, 247, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.6);
+        }
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin: 10px 0;
+            border: 1px solid #3a3a6a;
+        }
+        .no-image {
+            color: #ff4da6;
+            font-style: italic;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .flash {
+            text-align: center;
+            margin-top: 25px;
+            color: #00ffaa;
+            font-family: 'Orbitron', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>NEON MARKET</h1>
+    <div class="products">
+        {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description or 'Описание недоступно' }}</p>
+            {% if product.image_url %}
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="no-image">[ИЗОБРАЖЕНИЕ ОТСУТСТВУЕТ]</div>
+            {% endif %}
+            <div class="price">{{ "%.2f"|format(product.price) }} ₽</div>
+            <a href="#" class="btn">+ В КОРЗИНУ</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>
